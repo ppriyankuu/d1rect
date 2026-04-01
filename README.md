@@ -1,47 +1,64 @@
-# OpenNext Starter
+# d1rect
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+A live polling and quiz website where hosts can create quiz sessions and participants join with just a room code. No login required.
 
-## Getting Started
+![image01](./public/ss01.png)
+![image02](./public/ss02.png)
+![image03](./public/ss03.png)
+![image04](./public/ss04.png)
 
-Read the documentation at https://opennext.js.org/cloudflare.
+## Features
 
-## Develop
+- Create quiz sessions with multiple-choice questions
+- Participants join using a 6-digit room code (no signup)
+- Real-time results with bar graphs and voter details
+- Host controls: publish, end, and delete sessions
 
-Run the Next.js development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or similar package manager command
+- **Framework**: Next.js 15 (App Router)
+- **Database**: Cloudflare D1 (SQLite)
+- **Hosting**: Cloudflare Pages
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages and API routes
+│   ├── (host)/            # Host-only routes (dashboard, results)
+│   ├── (participant)/     # Participant routes (quiz, results)
+│   └── api/               # API endpoints
+├── components/
+│   ├── ui/                # Reusable UI components (Button, Modal, etc.)
+│   ├── host/              # Host dashboard components
+│   └── participant/       # Participant quiz components
+├── hooks/                 # Custom React hooks
+├── lib/                   # Utilities (database, API helpers)
+└── types/                 # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Preview
-
-Preview the application locally on the Cloudflare runtime:
+## Quick Start
 
 ```bash
-npm run preview
-# or similar package manager command
+# Install dependencies
+pnpm install
+
+# Create D1 database
+pnpm wrangler d1 create <name-for-your-db>
+
+# Initialize schema
+pnpm wrangler d1 execute <db-name> --file=schema.sql
+
+# Run development server
+pnpm run dev
 ```
 
-## Deploy
+Open [http://localhost:3000](http://localhost:3000)
 
-Deploy the application to Cloudflare:
+## Deployment
 
 ```bash
-npm run deploy
-# or similar package manager command
+pnpm run deploy
 ```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Deploys to Cloudflare Pages using `opennextjs-cloudflare`.
